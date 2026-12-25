@@ -71,8 +71,8 @@ function layout() { // Emulatorbild bleibt immer 960 x 720, nur die Anzeige wird
 }
 addEventListener('resize', layout);
 setInterval(() => { // schwarze Trennlinien im Bild erkennen
-  if (!running) return; let s = 0; const v = role === 'guest' ? $('vid') : probe; try { if (v && v.videoWidth) { const w = v.videoWidth, h = v.videoHeight; pc.width = 40; pc.height = 80; pg.drawImage(v, w / 2 - 1, 0, 2, h, 0, 0, 1, 80); pg.drawImage(v, w * .03, h / 2 - 1, w * .95, 2, 0, 0, 40, 1); const V = pg.getImageData(0, 1, 1, 78).data, Q = pg.getImageData(1, 0, 38, 1).data, dark = d => { let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i] + d[i + 1] + d[i + 2] < 75) n++; return n / (d.length / 4); }; const vl = dark(V) > .9, hl = dark(Q) > .9; let bright = 0; pg.drawImage(v, 0, 0, 40, 80); const F = pg.getImageData(0, 0, 40, 80).data; for (let i = 0; i < F.length; i += 64) bright += F[i] + F[i + 1] + F[i + 2]; if (bright / (F.length / 64) > 60) s = hl ? (vl ? 4 : 2) : 0; } } catch (e) { } if (s !== split) { split = s; layout(); }
-}, 250);
+  if (!running || (role === 'host' && slots.filter(Boolean).length < 2)) return; let s = 0; const v = role === 'guest' ? $('vid') : probe; try { if (v && v.videoWidth) { const w = v.videoWidth, h = v.videoHeight; pc.width = 40; pc.height = 80; pg.drawImage(v, w / 2 - 1, 0, 2, h, 0, 0, 1, 80); pg.drawImage(v, w * .03, h / 2 - 1, w * .95, 2, 0, 0, 40, 1); const V = pg.getImageData(0, 1, 1, 78).data, Q = pg.getImageData(1, 0, 38, 1).data, dark = d => { let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i] + d[i + 1] + d[i + 2] < 75) n++; return n / (d.length / 4); }; const vl = dark(V) > .9, hl = dark(Q) > .9; let bright = 0; pg.drawImage(v, 0, 0, 40, 80); const F = pg.getImageData(0, 0, 40, 80).data; for (let i = 0; i < F.length; i += 64) bright += F[i] + F[i + 1] + F[i + 2]; if (bright / (F.length / 64) > 60) s = hl ? (vl ? 4 : 2) : 0; } } catch (e) { } if (s !== split) { split = s; layout(); }
+}, 500);
 $('bView').onclick = () => { viewM = viewM === 'auto' ? 'all' : 'auto'; $('bView').textContent = viewM === 'auto' ? 'Bild: automatisch' : 'Bild: ganz'; layout(); };
 
 // ---------- Netz ----------
